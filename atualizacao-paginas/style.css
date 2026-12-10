@@ -1,0 +1,305 @@
+/* ==========================================================
+   PORTFÓLIO RACHEL HADDAD — folha de estilos
+   ----------------------------------------------------------
+   VOICE  occasion: portfólio de estudante, calmo e preciso
+   IDEA   as pranchas A3 do portfólio impresso: gradiente
+          verde-limão → lavanda, fundo off-white, colchetes
+          de canto marcando os textos
+   PICTURE o autorretrato em traço sobre o gradiente; depois,
+          os mapas e desenhos em tamanho grande
+   COLOUR lima #c5d8a7, lavanda #a285b6, fundo #f4f1f5,
+          verde escuro #30591c (cartografias), roxo #48255e (projetos)
+   TYPE   Rubik (a mesma fonte do PDF), em minúsculas nos títulos
+   LAYOUT capa em tela cheia; trabalhos em duas colunas;
+          cada projeto = texto à esquerda, imagens à direita
+   ========================================================== */
+
+/* ---------- 1. CORES (mude aqui e o site inteiro muda) ---------- */
+:root {
+  color-scheme: light;
+  --lima: #c5d8a7;
+  --lavanda: #a285b6;
+  --fundo: #f4f1f5;
+  --papel: #ffffff;
+  --tinta: #221d27;          /* texto principal */
+  --tinta-suave: #5e5566;    /* texto secundário */
+  --verde: #30591c;          /* cartografias e análises urbanas */
+  --verde-claro: #6fba62;
+  --roxo: #48255e;           /* projetos urbanos */
+  --roxo-claro: #8a6aa6;
+  --linha: #d9d2de;
+  --max: 1240px;
+  --gutter: max(5vw, 16px);
+}
+
+/* modo escuro automático (se o computador da pessoa estiver no escuro) */
+@media (prefers-color-scheme: dark) and (min-width: 99999px) {
+  :root {
+    --fundo: #1c1820;
+    --papel: #252029;
+    --tinta: #f1edf4;
+    --tinta-suave: #b9afc1;
+    --verde: #b5d98f;
+    --roxo: #cdb2e6;
+    --linha: #3d3544;
+  }
+  .rodape img { filter: invert(1); }
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta);
+  font: 400 16.5px/1.6 "Rubik", system-ui, sans-serif;
+  overflow-x: clip;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 400; line-height: 1.1; letter-spacing: -.01em; margin: 0; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- 3. MENU FIXO NO TOPO ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--fundo) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linha);
+}
+.topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+.marca { text-decoration: none; font-size: 18px; }
+.menu { display: flex; gap: clamp(14px, 3vw, 32px); font-size: 15px; }
+.menu a { text-decoration: none; color: var(--tinta-suave); padding-block: 6px; border-bottom: 1px solid transparent; }
+.menu a:hover, .menu a[aria-current="page"] { color: var(--tinta); border-color: currentColor; }
+
+/* ---------- 4. CAPA (aba inicial em tela cheia) ---------- */
+.capa-inicial {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; text-align: center; color: #221d27;
+  padding: 48px max(5vw, 16px);
+  background: #b7b2b6 url("imagens/capa-fundo.jpg") center / cover no-repeat;
+}
+.capa-nome { font-size: clamp(20px, 2vw, 26px); font-weight: 400; letter-spacing: 0; }
+/* tamanho do desenho: aumente ou diminua os valores aqui */
+.capa-retrato { width: clamp(150px, 16vw, 230px); height: auto; }
+.capa-sub { margin: 4px 0 0; font-size: 15px; font-style: italic; }
+.capa-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 18px; font-size: 16px; }
+.capa-menu a { text-decoration: none; padding: 6px 2px; border-bottom: 1px solid transparent; }
+.capa-menu a:hover, .capa-menu a:focus-visible { border-color: currentColor; }
+
+.btn {
+  display: inline-block; padding: 11px 20px; border-radius: 999px;
+  border: 1px solid #221d27; text-decoration: none; font-size: 15px; white-space: nowrap;
+}
+.btn.cheio { background: #221d27; color: #f4f1f5; }
+.btn:hover { transform: translateY(-1px); }
+
+/* ---------- 5. TÍTULOS DE SEÇÃO ---------- */
+.secao { padding-block: clamp(56px, 8vw, 104px); }
+.titulo-secao { font-size: clamp(30px, 4vw, 44px); font-style: italic; margin-bottom: 40px; }
+
+/* ---------- 6. TRABALHOS SELECIONADOS (o índice) ---------- */
+.indice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.indice h2 {
+  font-size: 21px; display: inline-block; padding-bottom: 6px;
+  border-bottom: 1px solid currentColor; margin-bottom: 24px;
+}
+.grupo-verde h2 { color: var(--verde); }
+.grupo-roxo h2 { color: var(--roxo); }
+.cartao {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 22px; align-items: start;
+  text-decoration: none; padding-block: 18px; border-top: 1px solid var(--linha);
+}
+.cartao .miniatura { width: 100%; height: auto; transition: transform .3s; }
+.cartao:hover .miniatura { transform: translateY(-3px); }
+.cartao strong { display: block; font-weight: 400; font-style: italic; font-size: 18px; line-height: 1.3; margin-bottom: 8px; }
+.grupo-verde .cartao strong { color: var(--verde); }
+.grupo-roxo .cartao strong { color: var(--roxo); }
+.cartao span { font-size: 14px; color: var(--tinta-suave); display: block; }
+.cartao:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 7. PÁGINA DE CADA PROJETO ---------- */
+.pagina-projeto { padding-block: 28px clamp(56px, 7vw, 96px); }
+.pagina-projeto.verde { --cor: var(--verde); }
+.pagina-projeto.roxo { --cor: var(--roxo); }
+.voltar { display: inline-block; font-size: 15px; color: var(--tinta-suave); text-decoration: none; margin-bottom: 32px; }
+.voltar:hover { color: var(--tinta); }
+.topo-projeto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.cab-projeto { display: grid; gap: 10px; }
+.cab-projeto .icone { width: 130px; height: auto; margin-bottom: 8px; }
+.cab-projeto .tipo { font-style: italic; color: var(--tinta-suave); font-size: 15px; }
+.cab-projeto h1 { font-size: clamp(28px, 3.4vw, 42px); color: var(--cor); }
+.cab-projeto .creditos { color: var(--cor); font-size: 15px; }
+
+.texto { position: relative; padding: 14px 0 0 18px; font-size: 16.5px; max-width: 68ch; }
+/* o colchete de canto, igual ao das pranchas do portfólio */
+.texto::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 22px;
+  border-left: 1.5px solid var(--cor); border-top: 1.5px solid var(--cor);
+}
+.texto::after {
+  content: ""; position: absolute; right: 0; bottom: -10px; width: 14px; height: 22px;
+  border-right: 1.5px solid var(--cor); border-bottom: 1.5px solid var(--cor);
+}
+.texto .link-ext { color: var(--cor); overflow-wrap: anywhere; }
+
+.dica { margin: 56px 0 20px; font-size: 14px; color: var(--tinta-suave); font-style: italic; }
+/* Diagramação das pranchas: cada desenho é uma imagem separada.
+   .linha  = desenhos lado a lado, com a mesma altura (--r = largura/altura)
+   .coluna = desenhos empilhados dentro de uma linha
+   .bloco  = desenho com peso fixo na linha (ex.: o módulo do Refúgio) */
+.galeria { display: grid; gap: 32px; }
+.galeria figure { margin: 0; }
+.linha { display: flex; gap: 20px; align-items: flex-start; }
+.linha > * { flex: var(--r, 1) 1 0; }
+.coluna { display: flex; flex-direction: column; gap: 20px; }
+.grade-mapas { display: grid; grid-template-columns: minmax(0, 1.258fr) minmax(0, 1.191fr); gap: 32px; align-items: start; }
+.grupo-mapas { display: grid; gap: 16px; align-content: start; }
+.grupo-mapas h3 { font-size: 16px; line-height: 1.35; color: var(--cor); min-height: 2.7em; }
+.galeria img { width: 100%; height: auto; border: 1px solid var(--linha); background: #fff; }
+.galeria img[data-full] { cursor: zoom-in; }
+.galeria img:focus-visible { outline: 2px solid var(--cor); outline-offset: 2px; }
+.galeria figcaption { font-size: 14px; color: var(--tinta-suave); margin-top: 8px; font-style: italic; }
+
+.paginacao { display: flex; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--linha); }
+.paginacao a { color: var(--cor); text-decoration: none; font-style: italic; }
+.paginacao a:hover { text-decoration: underline; }
+.paginacao a:last-child { text-align: right; }
+
+/* ---------- 8. SOBRE / EXPERIÊNCIAS ---------- */
+.sobre { background: linear-gradient(245deg, var(--lima) 0%, #b9b3b6 50%, var(--lavanda) 100%); color: #221d27; }
+.sobre .grade { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.sobre .foto { width: 100%; max-width: 380px; aspect-ratio: 1; object-fit: cover; }
+.sobre .local { margin-top: 18px; font-size: 15px; }
+.exp { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.exp .tipo { font-weight: 600; color: #30591c; }
+.exp .ano { color: #30591c; }
+.exp .onde { display: block; }
+.exp em { display: block; margin-top: 6px; font-size: 15px; }
+
+/* ---------- 9. CURRÍCULO ---------- */
+.cv-capa { background: linear-gradient(115deg, var(--lima), var(--lavanda)); color: #221d27; padding-block: clamp(48px, 7vw, 88px); }
+.cv-capa .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.cv-capa h1 { font-size: clamp(40px, 6vw, 72px); letter-spacing: -.03em; }
+.cv-capa p { margin: 10px 0 0; }
+.cv { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(32px, 5vw, 72px); }
+.cv h2 { font-size: 24px; font-style: italic; color: var(--verde); margin-bottom: 20px; }
+.cv section + section { margin-top: 48px; }
+.item { padding: 18px 0; border-top: 1px solid var(--linha); }
+.item h3 { font-size: 18px; font-weight: 500; line-height: 1.35; }
+.item .meta { color: var(--roxo); font-size: 15px; margin: 4px 0 10px; }
+.item ul { margin: 0; padding-left: 18px; }
+.item li { margin-bottom: 4px; }
+.lista-simples { list-style: none; padding: 0; margin: 0; }
+.lista-simples li { padding: 10px 0; border-top: 1px solid var(--linha); }
+
+/* ---------- 10. RODAPÉ ---------- */
+.rodape { padding-block: 48px; border-top: 1px solid var(--linha); font-size: 15px; }
+.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+.rodape img { width: clamp(120px, 12vw, 160px); height: auto; }
+
+/* ---------- 11. VISUALIZADOR COM ZOOM ---------- */
+.zoom { position: fixed; inset: 0; z-index: 50; background: rgba(20, 16, 24, .95); color: #f4f1f5; touch-action: none; user-select: none; }
+.zoom-palco { position: absolute; inset: 0 0 64px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  justify-items: center; align-items: center; overflow: hidden; padding: 16px; }
+.zoom-palco img { max-width: 100%; max-height: 100%; background: #fff; transform-origin: center; will-change: transform; cursor: grab; -webkit-user-drag: none; }
+.zoom-palco img.arrastando { cursor: grabbing; }
+.zoom-barra {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding-inline: 12px;
+}
+.zoom button {
+  min-width: 44px; height: 44px; padding: 0 12px; border-radius: 22px; border: 0;
+  background: rgba(244, 241, 245, .14); color: #f4f1f5; font: inherit; font-size: 18px; cursor: pointer;
+}
+.zoom button:hover { background: rgba(244, 241, 245, .26); }
+.zoom .fechar { position: absolute; top: 12px; right: 12px; z-index: 2; }
+.zoom-nivel { min-width: 56px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.zoom-aviso { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 14px; padding: 0; border-radius: 999px; }
+.zoom-aviso.ativo { padding: 8px 18px; background: var(--lima); color: #221d27; }
+.zoom .seta { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+.zoom .seta.ant { left: 12px; }
+.zoom .seta.prox { right: 12px; }
+
+/* ---------- 12. CELULAR E TABLET ---------- */
+@media (max-width: 860px) {
+  .indice, .topo-projeto, .sobre .grade, .cv, .grade-mapas { grid-template-columns: 1fr; }
+  .exp { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .menu { gap: 14px; font-size: 14px; }
+  .marca { font-size: 16px; }
+  .cartao { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; }
+  .cab-projeto .icone { width: 100px; }
+  .zoom .seta { display: none; }
+  .linha { flex-direction: column; }
+  .linha > * { flex: none; width: 100%; align-self: stretch !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* legendas dos mapas do Jaraguá: menores, para os mapas terem destaque */
+.grupo-mapas > figure img { max-width: 320px; }
+
+/* tela da plataforma (projeto 1): janela de navegador que é um link */
+.navegador { display: block; text-decoration: none; border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; background: #1d1b3a; box-shadow: 0 1px 0 var(--linha); transition: transform .25s; }
+.navegador:hover { transform: translateY(-3px); }
+.navegador:focus-visible { outline: 2px solid var(--cor); outline-offset: 3px; }
+.nav-barra { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #e9e5ec; }
+.nav-bolinhas { display: flex; gap: 6px; }
+.nav-bolinhas i { width: 11px; height: 11px; border-radius: 50%; background: #c9c1cf; }
+.nav-url { flex: 1; background: #fff; border-radius: 6px; padding: 4px 12px; font-size: 13.5px; color: #5e5566; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-tela { position: relative; display: block; }
+.galeria .nav-tela img { border: 0; display: block; }
+.nav-abrir { position: absolute; right: 16px; bottom: 16px; background: var(--lima); color: #221d27; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500; }
+.navegador:hover .nav-abrir { background: #fff; }
+.nav-legenda { margin: -16px 0 0; font-size: 14px; color: var(--tinta-suave); font-style: italic; }
+
+/* botão de download nas páginas de projeto */
+.baixar {
+  justify-self: start; display: inline-flex; align-items: baseline; gap: 10px; margin-top: 10px;
+  padding: 10px 18px; border: 1px solid var(--cor); border-radius: 999px;
+  color: var(--cor); text-decoration: none; font-size: 15px;
+}
+.baixar span { font-size: 13px; opacity: .75; }
+.baixar:hover { background: var(--cor); color: var(--fundo); }
+
+/* texto de apresentação na página "sobre" (Rubik, 11 pt) */
+.apresentacao { max-width: 64ch; padding-top: 8px; }
+.apresentacao p { font-size: 11pt; line-height: 1.65; }
+
+/* desenhos "soltos" (sem quadro), como na página do Refúgio Flutuante.
+   O multiply faz o fundo branco do desenho sumir no fundo da página. */
+.galeria.solta img { border: 0; background: transparent; mix-blend-mode: multiply; transition: transform .25s; }
+.galeria.solta img:hover { transform: scale(1.015); }
+.galeria.solta .modulo { max-width: 260px; }
+@media (prefers-color-scheme: dark) and (min-width: 99999px) {
+  .galeria.solta img { mix-blend-mode: normal; border-radius: 6px; }
+}
+
+/* Refúgio: isométrica menor, seta e módulo (o módulo não abre no zoom) */
+.linha-iso { align-items: flex-end; justify-content: center; gap: 12px; }
+.linha-iso .iso { flex: 0 1 560px; }
+.linha-iso .modulo { flex: 0 1 200px; }
+.seta-modulo { flex: 0 0 110px; width: 110px; height: 24px; margin-bottom: 120px; overflow: visible; }
+.seta-modulo line, .seta-modulo polyline { fill: none; stroke: #3b55a8; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 700px) { .seta-modulo { display: none; } .linha-iso .iso, .linha-iso .modulo { flex: none; } .linha-iso .modulo { max-width: 200px; } }
+
+/* legendas dos mapas (PNG transparente): sem caixa, largura legível */
+.grupo-mapas > figure img.legenda-mapa { max-width: 360px; border: 0; background: transparent; }
+@media (prefers-color-scheme: dark) and (min-width: 99999px) { .grupo-mapas > figure img.legenda-mapa { background: #f4f1f5; border-radius: 6px; padding: 10px; } }
+/* planta transparente do Sob Trilhos: sem caixa */
+.galeria img[src*="p5-planta-mezanino"] { border: 0; background: transparent; mix-blend-mode: multiply; }
+
+/* símbolo de norte nas legendas das plantas */
+.galeria figcaption .norte { display: inline-block; width: 15px; height: 15px; vertical-align: middle; margin: 0 4px; border: 0; background: transparent; mix-blend-mode: normal; cursor: default; }
+.galeria.solta figcaption .norte:hover { transform: none; }
+
+/* maquete do Sob Trilhos: fotos sem quadro e legenda única embaixo */
+.grupo-maquete { display: grid; gap: 10px; margin-top: 16px; }
+.legenda-grupo { margin: 0; font-size: 14px; color: var(--tinta-suave); font-style: italic; }
