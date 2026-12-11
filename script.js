@@ -56,9 +56,11 @@
     limitar();
     foto.style.transform = `translate(${tx}px, ${ty}px) scale(${escala})`;
     escolherArquivo();
-    // nível em relação ao tamanho real da imagem, contando os pixels
-    // da tela (100% = um pixel da imagem para cada pixel físico)
-    const nat = larguraAlta || foto.naturalWidth;
+    // nível em relação ao arquivo que está disponível agora (100% = um pixel
+    // da imagem para cada pixel da tela). Enquanto a alta carrega, é relativo
+    // à versão leve, então mostra nítido sem "fingir" um detalhe que ainda não
+    // chegou; quando a alta entra, o limite sobe e o detalhe fino aparece.
+    const nat = (altaPronta ? larguraAlta : larguraLeve) || foto.naturalWidth;
     const real = nat ? (foto.offsetWidth * escala * densidade()) / nat : 0;
     nivel.textContent = real ? Math.round(real * 100) + '%' : '';
   };
@@ -81,10 +83,13 @@
   };
 
   const calcularMax = () => {
-    // o zoom para quando cada pixel da imagem ocupa um pixel da tela:
-    // é o ponto de nitidez máxima, sem o navegador inventar pixels
-    const nat = larguraAlta || foto.naturalWidth;
-    escalaMax = Math.max(2, nat / (foto.offsetWidth * densidade()));
+    // Enquanto a versão em alta ainda está carregando, o zoom para no
+    // tamanho real da versão leve: assim ela nunca aparece esticada e
+    // borrada. Quando a alta chega, o limite sobe para o tamanho real dela,
+    // liberando o detalhe máximo. 100% = um pixel da imagem por pixel da tela.
+    const ref = altaPronta ? (larguraAlta || foto.naturalWidth)
+                           : (larguraLeve || foto.naturalWidth);
+    escalaMax = Math.max(1, ref / (foto.offsetWidth * densidade()));
   };
 
   const mostrar = (i) => {
@@ -95,7 +100,11 @@
     fonteLeve = origem.src;
     fonteAlta = origem.dataset.full || '';
     fonteAtual = fonteLeve;
-    altaPronta = false; larguraAlta = 0; larguraLeve = origem.naturalWidth || 0;
+    // a largura real da versão em alta já está no atributo width do <img>,
+    // então o zoom e a porcentagem ficam certos desde o primeiro instante
+    altaPronta = false;
+    larguraAlta = parseInt(origem.getAttribute('width'), 10) || 0;
+    larguraLeve = origem.naturalWidth || 0;
     foto.src = fonteLeve;                        // versão leve aparece na hora
     aplicar();
     if (fonteAlta) {
