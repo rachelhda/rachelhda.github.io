@@ -204,7 +204,8 @@ p { margin: 0 0 1em; }
 
 /* ---------- 11. VISUALIZADOR COM ZOOM ---------- */
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(20, 16, 24, .95); color: #f4f1f5; touch-action: none; user-select: none; }
-.zoom-palco { position: absolute; inset: 0 0 64px; display: grid; place-items: center; overflow: hidden; padding: 16px; }
+.zoom-palco { position: absolute; inset: 0 0 64px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
+  justify-items: center; align-items: center; overflow: hidden; padding: 16px; }
 .zoom-palco img { max-width: 100%; max-height: 100%; background: #fff; transform-origin: center; will-change: transform; cursor: grab; -webkit-user-drag: none; }
 .zoom-palco img.arrastando { cursor: grabbing; }
 .zoom-barra {
@@ -218,7 +219,8 @@ p { margin: 0 0 1em; }
 .zoom button:hover { background: rgba(244, 241, 245, .26); }
 .zoom .fechar { position: absolute; top: 12px; right: 12px; z-index: 2; }
 .zoom-nivel { min-width: 56px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
-.zoom-aviso { position: absolute; top: 18px; left: 16px; font-size: 13px; opacity: .8; }
+.zoom-aviso { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 14px; padding: 0; border-radius: 999px; }
+.zoom-aviso.ativo { padding: 8px 18px; background: var(--lima); color: #221d27; }
 .zoom .seta { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
 .zoom .seta.ant { left: 12px; }
 .zoom .seta.prox { right: 12px; }

@@ -16,8 +16,15 @@
   let atual = 0;
   let caixa, palco, foto, nivel, aviso;
   let escala = 1, tx = 0, ty = 0, escalaMax = 4;
+  let fonteLeve = '', fonteAlta = '', fonteAtual = '';
+  let larguraLeve = 0, larguraAlta = 0, altaPronta = false;
   const toques = new Map();
   let inicioPinca = null, inicioArraste = null, moveu = false;
+
+  // Telas de alta densidade (retina) têm 2 ou 3 pixels físicos para cada
+  // pixel do CSS. Sem considerar isso, o zoom "100%" mostraria cada pixel
+  // da imagem esticado para 2, e o desenho apareceria borrado.
+  const densidade = () => Math.min(3, window.devicePixelRatio || 1);
 
   const criar = (tag, cls, txt) => {
     const el = document.createElement(tag);
@@ -35,11 +42,24 @@
     ty = Math.min(my, Math.max(-my, ty));
   };
 
+  // Escolhe qual arquivo mostrar. Afastada, a versão leve fica mais limpa:
+  // o navegador reduz mal as imagens muito grandes e as hachuras dos mapas
+  // viram um chuviscado. De perto, entra a versão em alta resolução.
+  const escolherArquivo = () => {
+    if (!fonteAlta) return;
+    const larguraNaTela = foto.offsetWidth * escala * densidade();
+    const alvo = (altaPronta && larguraNaTela > larguraLeve * 1.05) ? fonteAlta : fonteLeve;
+    if (alvo !== fonteAtual) { fonteAtual = alvo; foto.src = alvo; }
+  };
+
   const aplicar = () => {
     limitar();
     foto.style.transform = `translate(${tx}px, ${ty}px) scale(${escala})`;
-    // nível mostrado em relação ao tamanho real da imagem (100% = pixel original)
-    const real = foto.naturalWidth ? (foto.offsetWidth * escala) / foto.naturalWidth : 0;
+    escolherArquivo();
+    // nível em relação ao tamanho real da imagem, contando os pixels
+    // da tela (100% = um pixel da imagem para cada pixel físico)
+    const nat = larguraAlta || foto.naturalWidth;
+    const real = nat ? (foto.offsetWidth * escala * densidade()) / nat : 0;
     nivel.textContent = real ? Math.round(real * 100) + '%' : '';
   };
 
@@ -61,8 +81,10 @@
   };
 
   const calcularMax = () => {
-    // permite chegar a 1,5x o tamanho original da imagem
-    escalaMax = Math.max(2, (foto.naturalWidth / foto.offsetWidth) * 1.5);
+    // o zoom para quando cada pixel da imagem ocupa um pixel da tela:
+    // é o ponto de nitidez máxima, sem o navegador inventar pixels
+    const nat = larguraAlta || foto.naturalWidth;
+    escalaMax = Math.max(2, nat / (foto.offsetWidth * densidade()));
   };
 
   const mostrar = (i) => {
@@ -70,19 +92,27 @@
     const origem = imagens[atual];
     escala = 1; tx = 0; ty = 0;
     foto.alt = origem.alt;
-    foto.src = origem.src;                       // versão leve aparece na hora
+    fonteLeve = origem.src;
+    fonteAlta = origem.dataset.full || '';
+    fonteAtual = fonteLeve;
+    altaPronta = false; larguraAlta = 0; larguraLeve = origem.naturalWidth || 0;
+    foto.src = fonteLeve;                        // versão leve aparece na hora
     aplicar();
-    const alta = origem.dataset.full;
-    if (alta) {
+    if (fonteAlta) {
       aviso.textContent = 'carregando alta resolução…';
+      aviso.classList.add('ativo');
       const pre = new Image();
       pre.onload = () => {
         if (imagens[atual] !== origem) return;
-        foto.src = alta;
+        larguraAlta = pre.naturalWidth;
+        altaPronta = true;
         aviso.textContent = '';
+        aviso.classList.remove('ativo');
+        calcularMax();
+        aplicar();
       };
-      pre.onerror = () => { aviso.textContent = ''; };
-      pre.src = alta;
+      pre.onerror = () => { aviso.textContent = ''; aviso.classList.remove('ativo'); };
+      pre.src = fonteAlta;
     }
   };
 
@@ -140,7 +170,10 @@
     inteiro.onclick = () => zoomEm(1, 0, 0);
     fecharBtn.onclick = fechar;
 
-    foto.addEventListener('load', () => { calcularMax(); aplicar(); });
+    foto.addEventListener('load', () => {
+      if (fonteAtual === fonteLeve) larguraLeve = foto.naturalWidth;
+      calcularMax(); aplicar();
+    });
 
     // roda do mouse / trackpad
     palco.addEventListener('wheel', (e) => {
