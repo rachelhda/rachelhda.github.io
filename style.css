@@ -206,7 +206,7 @@ p { margin: 0 0 1em; }
 .zoom { position: fixed; inset: 0; z-index: 50; background: rgba(20, 16, 24, .95); color: #f4f1f5; touch-action: none; user-select: none; }
 .zoom-palco { position: absolute; inset: 0 0 64px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr);
   justify-items: center; align-items: center; overflow: hidden; padding: 16px; }
-.zoom-palco img { max-width: 100%; max-height: 100%; background: #fff; transform-origin: center; will-change: transform; cursor: grab; -webkit-user-drag: none; }
+.zoom-palco img { max-width: none; max-height: none; width: auto; height: auto; background: #fff; will-change: transform; cursor: grab; -webkit-user-drag: none; }
 .zoom-palco img.arrastando { cursor: grabbing; }
 .zoom-barra {
   position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
