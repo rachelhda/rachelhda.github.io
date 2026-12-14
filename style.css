@@ -303,3 +303,16 @@ p { margin: 0 0 1em; }
 /* maquete do Sob Trilhos: fotos sem quadro e legenda única embaixo */
 .grupo-maquete { display: grid; gap: 10px; margin-top: 16px; }
 .legenda-grupo { margin: 0; font-size: 14px; color: var(--tinta-suave); font-style: italic; }
+
+/* ---------- SELETOR DE IDIOMA PT / ES ---------- */
+.menu .lang { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin-left: clamp(2px, 2vw, 14px); border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px; }
+.menu .lang a { padding: 0; border: 0; color: var(--tinta-suave); }
+.menu .lang a:hover { color: var(--tinta); border: 0; }
+.menu .lang a.ativo { color: var(--tinta); font-weight: 500; }
+.menu .lang > span { color: var(--linha); }
+
+.lang-toggle { position: fixed; z-index: 20; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: inline-flex; align-items: center; gap: 6px; font-size: 13px; background: color-mix(in srgb, var(--papel) 72%, transparent); border: 1px solid var(--linha); border-radius: 999px; padding: 4px 11px; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.lang-toggle a { text-decoration: none; color: var(--tinta-suave); }
+.lang-toggle a:hover { color: var(--tinta); }
+.lang-toggle a.ativo { color: var(--tinta); font-weight: 600; }
+.lang-toggle > span { color: var(--linha); }
